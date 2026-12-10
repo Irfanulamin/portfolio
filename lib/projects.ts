@@ -13,14 +13,14 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "Chefalio",
+    name: "Crumb",
     description:
       "A full-stack recipe marketplace for browsing, publishing, and selling recipes and cookbooks. Built and shipped independently, from data model to deployment.",
-    href: "https://www.chefalio.xyz/",
-    logo: "/projects/chefalio-logo.png",
-    cursor: "Visit [chefalio.xyz]",
+    href: "https://crumb.irfanulamin.dev/",
+    logo: "/projects/crumb-logo.svg",
+    cursor: "Visit [crumb.irfanulamin.dev]",
     stack: ["Next.js", "TypeScript", "Tailwind", "shadcn/ui", "NestJS", "MongoDB", "Stripe", "Socket.IO"],
-    repo: "https://github.com/Irfanulamin/chefalio",
+    repo: "https://github.com/Irfanulamin/crumb-frontend",
   },
   {
     name: "MidnightUX",
