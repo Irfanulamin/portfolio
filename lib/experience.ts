@@ -21,9 +21,9 @@ export const roles: Role[] = [
     end: null,
     cursor: "Jun 2025–Present @ [CreateDevs]",
     points: [
-      "Work with designers and senior engineers to turn client requests into features, from deciding how a workflow should behave to shipping it.",
-      "Build shared components and API integrations so related features behave consistently across client applications.",
-      "Follow up after release, tracing issues across the interface and backend and using client feedback to refine the next update.",
+      "Integrate LLM APIs (OpenAI and others) into med-tech products, building summarisation features that turn long technical and medical documents into short briefs for clinical teams.",
+      "Build CMS-driven websites for med-tech clients, so their non-technical teams can publish and update content without a developer.",
+      "Own features end to end across frontend and backend, from scoping with designers to shipping and fixing what client feedback turns up.",
     ],
   },
   {
