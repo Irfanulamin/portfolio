@@ -15,12 +15,12 @@ export const projects: Project[] = [
   {
     name: "Crumb",
     description:
-      "A full-stack recipe marketplace for browsing, publishing, and selling recipes and cookbooks. Built and shipped independently, from data model to deployment.",
+      "A creator-economy SaaS for chefs: free recipes build the audience, paid cookbooks earn the money, with Stripe checkout and earnings dashboards for chefs and admins. Designed, built and shipped solo, from data model to deployment.",
     href: "https://crumb.irfanulamin.dev/",
     logo: "/projects/crumb-logo.svg",
     cursor: "Visit [crumb.irfanulamin.dev]",
     stack: ["Next.js", "TypeScript", "Tailwind", "shadcn/ui", "NestJS", "MongoDB", "Stripe", "Socket.IO"],
-    repo: "https://github.com/Irfanulamin/crumb-frontend",
+    repo: "https://github.com/Irfanulamin/crumb",
   },
   {
     name: "MidnightUX",
