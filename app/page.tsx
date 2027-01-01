@@ -1,45 +1,21 @@
-import { Banner } from "@/components/banner";
-import { Contributions } from "@/components/contributions";
+import { Contact } from "@/components/contact";
 import { Experience } from "@/components/experience";
-import { Footer } from "@/components/footer";
-import { Nav } from "@/components/nav";
+import { GithubGraph } from "@/components/github-graph";
+import { Hero } from "@/components/hero";
 import { Projects } from "@/components/projects";
-import { Reveal } from "@/components/reveal";
-import { SocialLinks } from "@/components/social-links";
-import { Software } from "@/components/software";
+import { SideQuest } from "@/components/side-quest";
+import { Tools } from "@/components/tools";
 
 export default function Home() {
   return (
-    <main id="top" className="px-6 py-12">
-      <div className="mx-auto w-full max-w-2xl">
-        <Nav />
-
-        <div className="mt-12">
-          <Reveal>
-            <Banner />
-          </Reveal>
-          <Reveal delay={0.12}>
-            <SocialLinks />
-          </Reveal>
-        </div>
-
-        <Reveal>
-          <Experience />
-        </Reveal>
-        <Reveal>
-          <Projects />
-        </Reveal>
-        <Reveal>
-          <Software />
-        </Reveal>
-        <Reveal>
-          <Contributions />
-        </Reveal>
-
-        <Reveal>
-          <Footer />
-        </Reveal>
-      </div>
+    <main id="home">
+      <Hero />
+      <Experience />
+      <Projects />
+      <Tools />
+      <GithubGraph />
+      <SideQuest />
+      <Contact />
     </main>
   );
 }
