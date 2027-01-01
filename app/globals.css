@@ -466,6 +466,7 @@ h1 {
 .pol img {
   display: block;
   width: 100%;
+  aspect-ratio: 1;
   border-radius: 2px;
 }
 .pol figcaption {
@@ -527,11 +528,6 @@ h1 {
   top: calc(178 * var(--u));
   rotate: calc(-6deg + var(--sw, 0deg));
   padding: calc(9 * var(--u)) calc(9 * var(--u)) calc(12 * var(--u));
-}
-.duo .two svg {
-  display: block;
-  width: 100%;
-  border-radius: 2px;
 }
 .duo .two figcaption {
   font-size: calc(21 * var(--u));
@@ -1491,13 +1487,22 @@ footer {
   }
 }
 
-/* ========== PAGE ENTRANCE: one soft fade upward, components/page-in.tsx does the same between pages ========== */
+/* ========== PAGE ENTRANCE: on a load the navbar comes down a little and the page comes up a little, nothing else.
+   components/page-in.tsx lets the page come up the same way between / and /play ========== */
 @keyframes page-in {
   from {
     opacity: 0;
-    translate: 0 20px;
+    translate: 0 var(--from);
   }
 }
-html:not([data-moved]) :is(main, footer) {
+html:not([data-moved]) :is(header, main, footer) {
+  --from: 16px;
   animation: page-in 0.8s var(--ease) backwards;
+}
+html:not([data-moved]) header {
+  --from: -12px;
+}
+/* it starts once the fonts are here, or buttons would show without words and then change their width */
+html[data-wait] :is(header, main, footer) {
+  animation-play-state: paused !important;
 }
