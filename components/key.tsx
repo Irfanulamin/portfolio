@@ -12,10 +12,12 @@ type Props = {
   /** Text to copy on click. The label then needs a <CopyLabel>. */
   copy?: string;
   label?: string;
+  /** Name of the click in Google Analytics. */
+  track?: string;
 };
 
 /** The heavy moulded button. It is a link with `href`, and a button without. */
-export function Key({ children, className = "", style, id, href, copy, label }: Props) {
+export function Key({ children, className = "", style, id, href, copy, label, track }: Props) {
   const timers = useRef<{ on?: ReturnType<typeof setTimeout>; done?: ReturnType<typeof setTimeout> }>({});
 
   useEffect(() => {
@@ -39,6 +41,7 @@ export function Key({ children, className = "", style, id, href, copy, label }: 
     style,
     className: `hw ${className}`.trim(),
     "aria-label": label,
+    "data-track": track,
     onPointerEnter: (e: PointerEvent<HTMLElement>) => press(e.currentTarget),
     onPointerLeave: (e: PointerEvent<HTMLElement>) => release(e.currentTarget, e.pointerType === "touch" ? 700 : 0),
     onFocus: (e: FocusEvent<HTMLElement>) => {

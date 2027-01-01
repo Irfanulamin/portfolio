@@ -11,7 +11,7 @@ export function Contact() {
         {person.email}
       </Wash>
       <br />
-      <Key className="mini" style={{ marginTop: "14px" }} copy={person.email}>
+      <Key className="mini" style={{ marginTop: "14px" }} copy={person.email} track="click_copy_email">
         <CopyLabel label={contact.copy} done={contact.copied} />
       </Key>
     </section>

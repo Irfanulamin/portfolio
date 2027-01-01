@@ -10,6 +10,9 @@ export const person = {
   githubUser: "Irfanulamin",
 };
 
+/** The website in Google Analytics. Public, it is in the code of every page. */
+export const analyticsId = "G-BWDYER35CV";
+
 export const meta = {
   title: "Irfanul Amin Maruf",
   description:

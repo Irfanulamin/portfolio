@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Analytics } from "@/components/analytics";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { WheelScroll } from "@/components/wheel-scroll";
-import { meta } from "@/content";
+import { analyticsId, meta } from "@/content";
 import "./globals.css";
 
 export const metadata: Metadata = { title: meta.title, description: meta.description };
@@ -24,6 +25,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Header />
         {children}
         <Footer />
+        {/* only the live site counts, never localhost or a preview */}
+        {process.env.VERCEL_ENV === "production" && <Analytics id={analyticsId} />}
       </body>
     </html>
   );

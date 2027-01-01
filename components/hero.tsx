@@ -26,12 +26,12 @@ export function Hero() {
         </p>
         <p style={{ color: "var(--muted)" }}>{offHours}</p>
         <div className="pills">
-          <Key copy={person.email} label={`Copy email address ${person.email}`}>
+          <Key copy={person.email} track="click_gmail" label={`Copy email address ${person.email}`}>
             {socialIcons.Gmail}
             <CopyLabel label="Gmail" done={contact.copied} />
           </Key>
           {socials.map((s) => (
-            <Key key={s.label} href={s.href}>
+            <Key key={s.label} href={s.href} track={`click_${s.label.toLowerCase()}`}>
               {socialIcons[s.label]}
               {s.label}
             </Key>
