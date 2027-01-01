@@ -1,13 +1,12 @@
 # Irfanul Amin Maruf — Portfolio
 
-Personal portfolio: a short intro, selected work, experience, the tools I use, a live GitHub contribution graph, and a small `/play` sidequest with a browser game.
+Personal portfolio: a short intro, experience, selected projects, the tools I use, a live GitHub contribution graph with a bug that eats it, and `/play`, a maze game called Bug Hunt.
 
 ## Stack
 
 - **Framework:** Next.js 16 (App Router), React 19, TypeScript
-- **Styling:** Tailwind CSS v4, shadcn/ui, Base UI
-- **Motion:** GSAP, Motion
-- **Icons:** Phosphor, Lucide, Simple Icons
+- **Styling:** plain CSS in `app/globals.css`
+- **Motion and drawing:** CSS, canvas and `requestAnimationFrame`, no libraries
 - **Package manager:** pnpm
 
 ## Getting started
@@ -31,26 +30,25 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Project structure
 
 ```
+content.ts          Every text and link on the site
 app/
   page.tsx          Home page
-  play/             Sidequest: dot-run (maze game)
-components/         Sections, nav, games, and UI primitives
+  play/             Bug Hunt
+  globals.css       All styles
+components/         One file per section, plus the parts that move
+  previews/         The drawn project previews
 lib/
-  projects.ts       Project list
-  experience.ts     Work history
-  software.ts       Tools and software
+  bug-hunt/         The room, the drawing, the game and the night film
   github.ts         Contribution data (revalidated hourly)
 public/
-  projects/ work/   Logos
+  fonts/ images/
 ```
 
 ## Editing content
 
-Most content lives in plain data files, so updating the site rarely means touching components:
+All texts and links live in `content.ts`. A new project also needs a drawn preview in `components/previews/`, and a new tool needs an icon in `components/tool-icons.tsx`.
 
-- **Projects:** add or remove an entry in `lib/projects.ts` and drop its logo in `public/projects/`.
-- **Experience:** edit `lib/experience.ts`.
-- **Tools:** edit `lib/software.ts`.
+Bug Hunt keeps its records in the browser, in `localStorage` under `bug-hunt-records`.
 
 ## Deployment
 
