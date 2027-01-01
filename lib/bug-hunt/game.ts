@@ -1,5 +1,6 @@
 import { bugHunt } from "@/content";
 import { createFrames, prefersStill } from "@/lib/frames";
+import { track } from "@/lib/track";
 import { C, DEN, DIR, HOME, INK, LV, R, parts, shell, thing, type Maze, type Vec } from "./room";
 import { beast, coin, css, flip, guy, trail } from "./sketch";
 
@@ -44,7 +45,7 @@ export function startBugHunt(root: HTMLElement) {
     past = [];
     hud();
   };
-  // the quickest clears, kept as plain JSON: {"Easy":{"time":41.2,"on":"2027-01-01"}}
+  // my own quickest clears in this browser, kept as plain JSON: {"Easy":{"time":41.2,"on":"2027-01-01"}}
   let fresh: string | null = null,
     past: number[][] = [];
   const best = (): Records => {
@@ -54,32 +55,52 @@ export function startBugHunt(root: HTMLElement) {
       return {};
     }
   };
+  // the quickest clears of everybody, from app/api/records. Null until they are here, or when there is no database.
+  let world: Record<string, number> | null = null;
+  const record = (n: string): number | undefined => (world ? world[n] : best()[n]?.time);
+  const ask = async (sent?: { level: string; time: number }) => {
+    try {
+      const res = await fetch(
+        "/api/records",
+        sent ? { method: "POST", body: JSON.stringify(sent), keepalive: true } : { signal },
+      );
+      const all = res.ok ? await res.json() : null;
+      if (!all || signal.aborted) return;
+      world = all;
+      board();
+      hud();
+    } catch {}
+  };
   const save = () => {
     const b = best(),
       n = LV[lv].name,
-      was = b[n]?.time;
+      s = +time.toFixed(1),
+      was = record(n);
     fresh = null;
-    if (was != null && was <= time) return { was };
-    b[n] = { time: +time.toFixed(1), on: new Date().toISOString().slice(0, 10) };
-    try {
-      localStorage.setItem("bug-hunt-records", JSON.stringify(b));
-    } catch {}
+    if (!(b[n]?.time <= s)) {
+      b[n] = { time: s, on: new Date().toISOString().slice(0, 10) };
+      try {
+        localStorage.setItem("bug-hunt-records", JSON.stringify(b));
+      } catch {}
+    }
+    if (was != null && was <= s) return { was };
+    if (world) world[n] = s;
+    void ask({ level: n, time: s });
     fresh = n;
     return { was, win: true };
   };
   const board = () => {
-    const b = best();
     LV.forEach(({ name: n }, i) => {
-      rows[i].className = `${b[n] ? "set" : ""} ${fresh === n ? "new" : ""}`.trim();
-      rows[i].textContent = b[n] ? b[n].time.toFixed(1) + " seconds" : bugHunt.nobody;
+      const s = record(n);
+      rows[i].className = `${s ? "set" : ""} ${fresh === n ? "new" : ""}`.trim();
+      rows[i].textContent = s ? s.toFixed(1) + " seconds" : bugHunt.nobody;
     });
   };
   const hud = () => {
     $("#tok").textContent = String(total - dots.size);
     $("#tot").textContent = String(total);
     $("#tim").textContent = time.toFixed(1);
-    const b = best()[LV[lv].name];
-    $("#bst").textContent = b ? b.time.toFixed(1) : "none";
+    $("#bst").textContent = record(LV[lv].name)?.toFixed(1) ?? "none";
   };
   const roasts = bugHunt.roasts;
   let roast = (Math.random() * roasts.length) | 0;
@@ -100,6 +121,7 @@ export function startBugHunt(root: HTMLElement) {
   };
   const over = () => {
     const n = dots.size;
+    track("bug_hunt_lose", { level: LV[lv].name });
     roast = (roast + 1) % roasts.length;
     tell(
       "lost",
@@ -112,6 +134,7 @@ export function startBugHunt(root: HTMLElement) {
   const clear = () => {
     const r = save(),
       s = time.toFixed(1);
+    track("bug_hunt_win", { level: LV[lv].name, seconds: +s });
     board();
     const how = r.win
       ? r.was != null
@@ -145,6 +168,7 @@ export function startBugHunt(root: HTMLElement) {
     if (state === "won") return level(lv < 2 ? lv + 1 : 0);
     if (state !== "ready") build();
     state = "play";
+    track("bug_hunt_play", { level: LV[lv].name });
     say.classList.add("off");
     prev = performance.now();
     frames.next(loop);
@@ -397,6 +421,12 @@ export function startBugHunt(root: HTMLElement) {
   const size = new ResizeObserver(() => draw(0));
   size.observe(cv);
   level(0);
+  // a record set in this browser before records were shared still counts
+  void ask().then(() => {
+    const mine = best();
+    for (const { name: n } of LV)
+      if (world && mine[n] && !(world[n] <= mine[n].time)) void ask({ level: n, time: mine[n].time });
+  });
 
   return () => {
     off.abort();

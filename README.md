@@ -48,7 +48,7 @@ public/
 
 All texts and links live in `content.ts`. A new project also needs a drawn preview in `components/previews/`, and a new tool needs an icon in `components/tool-icons.tsx`.
 
-Bug Hunt keeps its records in the browser, in `localStorage` under `bug-hunt-records`.
+Bug Hunt shares its quickest times between all players. `app/api/records` keeps them in Upstash Redis and needs `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Without them the game uses the records in the browser, in `localStorage` under `bug-hunt-records`.
 
 ## Deployment
 

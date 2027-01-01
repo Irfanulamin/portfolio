@@ -15,7 +15,7 @@ export function Header() {
             {l.label}
           </PageLink>
         ))}
-        <Key className="hi" href={sayHi.href}>
+        <Key className="hi" href={sayHi.href} track="click_say_hi">
           {sayHi.label}
         </Key>
       </nav>

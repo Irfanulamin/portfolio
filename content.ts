@@ -10,6 +10,9 @@ export const person = {
   githubUser: "Irfanulamin",
 };
 
+/** The website in Google Analytics. Public, it is in the code of every page. */
+export const analyticsId = "G-BWDYER35CV";
+
 export const meta = {
   title: "Irfanul Amin Maruf",
   description:
@@ -47,12 +50,16 @@ export const socials = [
 ];
 
 export const polaroids = {
-  me: {
-    src: "/images/irfan.jpg",
-    alt: "Irfan looking down through his glasses",
-    caption: "looking for a semicolon",
+  now: {
+    src: "/images/looking-ahead.jpg",
+    alt: "Irfan in glasses by a brick wall, looking off to the side",
+    caption: "thinking in TypeScript",
   },
-  bug: { caption: "found this guy" },
+  kid: {
+    src: "/images/kid.jpg",
+    alt: "Irfan as a kid, pulling a face at the camera",
+    caption: "before deadlines",
+  },
 };
 
 export const experience = {

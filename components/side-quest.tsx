@@ -11,7 +11,7 @@ export function SideQuest() {
         <p style={{ color: "var(--muted)", marginTop: "10px" }}>{sideQuest.text}</p>
         <NightFilm label={sideQuest.film} />
         <div className="after">
-          <Key className="hot" href="/play">
+          <Key className="hot" href="/play" track="click_play_bug_hunt">
             {sideQuest.play}
           </Key>
           <div className="note tape">{sideQuest.note}</div>

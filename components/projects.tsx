@@ -32,10 +32,10 @@ export function Projects() {
                   <p className="m">{p.stack}</p>
                   {p.note && <div className="note tape">{p.note}</div>}
                   <div className="links">
-                    <Key className={p.open.light ? "light" : undefined} href={p.open.href}>
+                    <Key className={p.open.light ? "light" : undefined} href={p.open.href} track={`click_${p.id}_site`}>
                       {p.open.label}
                     </Key>
-                    <Key className="two" href={p.source.href}>
+                    <Key className="two" href={p.source.href} track={`click_${p.id}_source`}>
                       {p.source.label}
                     </Key>
                   </div>
